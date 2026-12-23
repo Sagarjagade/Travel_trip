@@ -2,7 +2,7 @@
 
 /** @type {import('sequelize-cli').Migration} */
 export async function up(queryInterface, Sequelize) {
-  await queryInterface.createTable("trips-weather-data", {
+  await queryInterface.createTable("trips_weather_data", {
     id: {
        allowNull: false,
         autoIncrement: true,
@@ -31,18 +31,18 @@ export async function up(queryInterface, Sequelize) {
     },
   });
 
-  await queryInterface.addConstraint('trips-weather-data', {
+  await queryInterface.addConstraint('trips_weather_data', {
   fields: ['user_id', 'trip_id'],
   type: 'unique',
   name: 'trips_weather_data_user_id_trip_id_unique',
 });
 
-await queryInterface.addIndex("trips-weather-data", ["next_refresh_at"], {
+await queryInterface.addIndex("trips_weather_data", ["next_refresh_at"], {
     name: "trips_weather_data_next_refresh_at_idx",
   });
 }
 
 
 export async function down(queryInterface) {
-  await queryInterface.dropTable("trips-weather-data");
+  await queryInterface.dropTable("trips_weather_data");
 }

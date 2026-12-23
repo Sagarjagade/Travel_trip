@@ -1,5 +1,4 @@
 import {setCache,getCache} from '../cache/cacheService.js'
-import {ChatOpenAI} from '@langchain/openai'
 import {PromptTemplate} from '@langchain/core/prompts'
 import OpenAILLM from '../ai/llm.js'
 const llm = OpenAILLM

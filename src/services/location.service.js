@@ -2,17 +2,13 @@ import {setCache,getCache} from '../cache/cacheService.js'
 import redisConnection from '../cache/redis.js';
 
 export async function getLocation(city) {
+    console.log("geolocation API Call1")
+    
      const cleanCity = city.trim();
+   
     const cacheKey = `location:${cleanCity}`
-
-    const data = await getCache(cacheKey)
-
-    // if(data){
-    //     console.log("cache to redis")
-    //     return data;
-    // }
-
-    console.log("geolocation API Call")
+  
+    // const data = await getCache(cacheKey)
     const url = `https://api.geoapify.com/v1/geocode/search` +
         `?text=${encodeURIComponent(cleanCity)}` +
         `&type=city&filter=countrycode:in&limit=1&format=json` +

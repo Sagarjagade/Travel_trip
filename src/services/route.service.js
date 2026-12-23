@@ -3,14 +3,14 @@ import {setCache,getCache} from '../cache/cacheService.js'
 export async function getRoute({startLongitude,startLatitude,endLongitude,endLatitude,mode = "driving-car"}) {
     
     const CacheKey=`Route:${startLatitude}.${startLongitude}.${endLatitude}.${endLongitude}.${mode}`
-    const cached = await getCache(CacheKey)
+    // const cached = await getCache(CacheKey)
 
-    if(cached){
-        return cached
-    }
+    // if(cached){
+    //     return cached
+    // }
 
     const url =
-        `https://api.openrouteservice.org/v2/directions/${mode}` +
+        `https://api.heigit.org/openrouteservice/v2/directions/${mode}` +
         `?start=${startLongitude},${startLatitude}` +
         `&end=${endLongitude},${endLatitude}`;
 

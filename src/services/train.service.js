@@ -33,10 +33,10 @@ export async function searchTrains({
 
     
     const CacheKey = `Trains:${from}.${to}.${travelDate}.${travelers}`
-    const cached = await getCache(CacheKey)
-    if(cached){
-        return cached
-    }
+    // const cached = await getCache(CacheKey)
+    // if(cached){
+    //     return cached
+    // }
 
     const fromCode =  searchStations(from);
     const toCode =  searchStations(to);

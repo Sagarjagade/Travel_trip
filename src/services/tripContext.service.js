@@ -18,7 +18,7 @@ export async function buildTripContext(trip) {
             getLocation(trip.from),
             getLocation(trip.to)
         ]);
-        
+         
     // // 2. Get destination information
     let weather = {};
 

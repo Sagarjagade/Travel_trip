@@ -24,12 +24,12 @@ export async function getHistoricalPlaces(
     const cacheKey =
         `places:historical:${latitude}:${longitude}`;
 
-    const cached = await getCache(cacheKey);
+    // const cached = await getCache(cacheKey);
 
-    if (cached) {
-        console.log("Places cache HIT");
-        return cached;
-    }
+    // if (cached) {
+    //     console.log("Places cache HIT");
+    //     return cached;
+    // }
 
     const categories =
         "tourism.sights,heritage";

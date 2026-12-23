@@ -1,13 +1,11 @@
 import {setCache,getCache} from '../cache/cacheService.js'
 
 export async function getWeather(latitude, longitude) {
+    
     const CacheKey = `weather:${latitude}.${longitude}`
 
-    const data = await getCache(CacheKey)
+    //const data = await getCache(CacheKey)
 
-    if(data){
-        return data
-    }
 
     const url =
         `https://api.open-meteo.com/v1/forecast` +
@@ -17,6 +15,7 @@ export async function getWeather(latitude, longitude) {
         `&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max` +
         `&timezone=auto`;
         const response = await fetch(url)
+        
         if(!response.ok){
             throw new Error("Weather API failed")
         }
